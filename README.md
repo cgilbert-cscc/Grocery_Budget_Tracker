@@ -18,7 +18,18 @@ The planned features include:
 - Git and GitHub
 
 ## Current Progress
-Stage 1: Initial program setup and main menu.
+
+### Stage 1 - Completed
+- Created the main menu.
+- Implemented user budget input.
+- Added conditional statements for menu choices.
+
+### Stage 2 - Completed
+- Created a list to store grocery items.
+- Used dictionaries to store item information.
+- Implemented a while loop to keep the program running.
+- Added the ability to enter multiple grocery items.
+- Added a basic shopping list display.
 
 ## How to Run
 1. Install Python 3.
