@@ -9,9 +9,11 @@ print("     GROCERY BUDGET TRACKER")
 
 print("\nWelcome to your Grocery Budget Tracker!")
 
+# Ask the user to enter their budget.
 budget = float(input("\nEnter your grocery budget: $"))
 
-print("\nYour budget is: $", format(budget, ".2f"))
+print(f"\nYour budget is: ${budget:.2f}")
+
 grocery_list = []
 
 while True:
@@ -26,7 +28,7 @@ while True:
 
     if choice == "1":
 
-        # collect grocery item details from user
+        # collect grocery item information.
         name = input("\nEnter grocery item name: ")
         price = float(input("Enter item price: $"))
         quantity = int(input("Enter quantity: "))
@@ -36,12 +38,15 @@ while True:
             "price": price,
             "quantity": quantity
         }
+
+        # add the dictionary to the grocery list.
         grocery_list.append(item)
 
-        print(f"\n{name} added to your shopping list!")
+        print(f"\n{name} added successfully!")
 
     elif choice == "2":
-        print("\nYou selected: View shopping list")
+        print("\nYour grocery list:")
+        print(grocery_list)
 
     elif choice == "3":
         print("\nYou selected: View total and remaining budget")
