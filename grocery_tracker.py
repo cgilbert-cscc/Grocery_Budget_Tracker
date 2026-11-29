@@ -45,8 +45,16 @@ while True:
         print(f"\n{name} added successfully!")
 
     elif choice == "2":
-        print("\nYour grocery list:")
-        print(grocery_list)
+        if not grocery_list:
+            print("\nYour shopping list is empty.")
+
+            else:
+            print("\n========== SHOPPING LIST ==========")
+
+            for item in grocery_list:
+                print(f"\n{item['name']}")
+                print(f"   Price: ${item['price']:.2f}")
+                print(f"   Quantity: {item['quantity']}")
 
     elif choice == "3":
         print("\nYou selected: View total and remaining budget")
