@@ -59,7 +59,13 @@ while True:
                 print(f"\nTotal number of entries: {len(grocery_list)}")
 
     elif choice == "3":
-        print("\nYou selected: View total and remaining budget")
+
+        total = 0.0
+
+        for item in grocery_list:
+            item_total = item["price"] * item["quantity"]
+            total += item_total
+
 
     elif choice == "4":
         print("\nYou selected: Remove grocery item")
