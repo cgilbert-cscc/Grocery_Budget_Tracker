@@ -48,13 +48,15 @@ while True:
         if not grocery_list:
             print("\nYour shopping list is empty.")
 
-            else:
+        else:
             print("\n========== SHOPPING LIST ==========")
 
-            for item in grocery_list:
-                print(f"\n{item['name']}")
+            for number, item in enumerate(grocery_list, start=1):
+                print(f"\n{number}. {item['name']}")
                 print(f"   Price: ${item['price']:.2f}")
                 print(f"   Quantity: {item['quantity']}")
+
+                print(f"\nTotal number of entries: {len(grocery_list)}")
 
     elif choice == "3":
         print("\nYou selected: View total and remaining budget")
