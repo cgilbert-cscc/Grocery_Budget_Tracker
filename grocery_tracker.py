@@ -28,23 +28,25 @@ while True:
 
     if choice == "1":
 
-        # collect grocery item information.
+        # Collect grocery item information.
         name = input("\nEnter grocery item name: ")
         price = float(input("Enter item price: $"))
         quantity = int(input("Enter quantity: "))
 
+        # Store the grocery item in a dictionary.
         item = {
             "name": name,
             "price": price,
             "quantity": quantity
         }
 
-        # add the dictionary to the grocery list.
+        # Add the dictionary to the grocery list.
         grocery_list.append(item)
 
         print(f"\n{name} added successfully!")
 
     elif choice == "2":
+
         if not grocery_list:
             print("\nYour shopping list is empty.")
 
@@ -56,7 +58,7 @@ while True:
                 print(f"   Price: ${item['price']:.2f}")
                 print(f"   Quantity: {item['quantity']}")
 
-                print(f"\nTotal number of entries: {len(grocery_list)}")
+            print(f"\nTotal number of entries: {len(grocery_list)}")
 
     elif choice == "3":
 
@@ -66,6 +68,22 @@ while True:
             item_total = item["price"] * item["quantity"]
             total += item_total
 
+        total = round(total, 2)
+        remaining = round(budget - total, 2)
+
+        print("\n========== BUDGET SUMMARY ==========")
+        print(f"Your budget:       ${budget:.2f}")
+        print(f"Grocery total:     ${total:.2f}")
+        print(f"Remaining budget:  ${remaining:.2f}")
+
+        if remaining > 0:
+            print("\nYou are within your budget!")
+
+        elif remaining == 0:
+            print("\nYou have reached your exact budget!")
+
+        else:
+            print(f"\nWarning! You are over budget by ${abs(remaining):.2f}.")
 
     elif choice == "4":
         print("\nYou selected: Remove grocery item")
