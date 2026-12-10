@@ -85,8 +85,10 @@ while True:
         else:
             print(f"\nWarning! You are over budget by ${abs(remaining):.2f}.")
 
-    elif choice == "4":
-        print("\nYou selected: Remove grocery item")
+        elif choice == "4":
+
+        if not grocery_list:
+            print("\nYour shopping list is empty.")
 
     elif choice == "5":
         print("\nThank you for using Grocery Budget Tracker!")
