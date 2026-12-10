@@ -90,6 +90,12 @@ while True:
         if not grocery_list:
             print("\nYour shopping list is empty.")
 
+        else:
+            print("\n========== REMOVE ITEM ==========")
+
+            for number, item in enumerate(grocery_list, start=1):
+                print(f"{number}. {item['name']}")
+
     elif choice == "5":
         print("\nThank you for using Grocery Budget Tracker!")
         break
