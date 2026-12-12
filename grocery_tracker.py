@@ -9,8 +9,15 @@ print("     GROCERY BUDGET TRACKER")
 
 print("\nWelcome to your Grocery Budget Tracker!")
 
-# Ask the user to enter their budget.
-budget = float(input("\nEnter your grocery budget: $"))
+while True:
+    budget_input = input("\nEnter your grocery budget: $").strip()
+
+    if budget_input.replace(".", "", 1).isdecimal():
+        budget = float(budget_input)
+        break
+
+    else:
+        print("Invalid input. Please enter a non-negative number.")
 
 print(f"\nYour budget is: ${budget:.2f}")
 
@@ -24,23 +31,44 @@ while True:
     print("4. Remove grocery item")
     print("5. Exit")
 
-    choice = input("\nChoose an option (1-5): ")
+    choice = input("\nChoose an option (1-5): ").strip()
 
     if choice == "1":
 
-        # Collect grocery item information.
-        name = input("\nEnter grocery item name: ")
-        price = float(input("Enter item price: $"))
-        quantity = int(input("Enter quantity: "))
+        name = input("\nEnter grocery item name: ").strip()
 
-        # Store the grocery item in a dictionary.
+        if not name:
+            print("Item name cannot be empty.")
+            continue
+
+        price_input = input("Enter item price: $").strip()
+
+        if price_input.replace(".", "", 1).isdecimal():
+            price = float(price_input)
+
+        else:
+            print("Invalid price. Please enter a non-negative number.")
+            continue
+
+        quantity_input = input("Enter quantity: ").strip()
+
+        if quantity_input.isdecimal():
+            quantity = int(quantity_input)
+
+            if quantity <= 0:
+                print("Quantity must be greater than zero.")
+                continue
+
+        else:
+            print("Invalid quantity. Please enter a whole number.")
+            continue
+
         item = {
             "name": name,
             "price": price,
             "quantity": quantity
         }
 
-        # Add the dictionary to the grocery list.
         grocery_list.append(item)
 
         print(f"\n{name} added successfully!")
@@ -85,7 +113,7 @@ while True:
         else:
             print(f"\nWarning! You are over budget by ${abs(remaining):.2f}.")
 
-        elif choice == "4":
+    elif choice == "4":
 
         if not grocery_list:
             print("\nYour shopping list is empty.")
@@ -95,6 +123,24 @@ while True:
 
             for number, item in enumerate(grocery_list, start=1):
                 print(f"{number}. {item['name']}")
+
+            remove_input = input("\nEnter the item number to remove: ").strip()
+
+            if remove_input.isdecimal():
+                remove_number = int(remove_input)
+
+                if 1 <= remove_number <= len(grocery_list):
+
+                    # Convert the displayed number to a list index.
+                    removed_item = grocery_list.pop(remove_number - 1)
+
+                    print(f"\n{removed_item['name']} has been removed successfully!")
+
+                else:
+                    print("\nInvalid item number.")
+
+            else:
+                print("\nInvalid input. Please enter a whole number.")
 
     elif choice == "5":
         print("\nThank you for using Grocery Budget Tracker!")
