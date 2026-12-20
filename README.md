@@ -1,3 +1,4 @@
+## Video Presentation
 
 # Grocery Shopping List and Budget Tracker
 
@@ -5,12 +6,15 @@
 This Python program helps users organize grocery items and manage their spending.
 
 ## Features
-The planned features include:
-- Adding grocery items
-- Viewing a shopping list
-- Calculating grocery totals
-- Comparing costs against a budget
-- Removing grocery items
+- Establish a grocery budget.
+- Add grocery items with names, prices, and quantities.
+- Display a formatted and numbered shopping list.
+- Calculate total grocery expenses.
+- Calculate the remaining grocery budget.
+- Display warnings when expenses exceed the budget.
+- Remove grocery items from the shopping list.
+- Validate user input.
+- Exit the program through an interactive menu.
 
 ## Technologies
 - Python 3
@@ -31,9 +35,39 @@ The planned features include:
 - Added the ability to enter multiple grocery items.
 - Added a basic shopping list display.
 
+### Stage 3 - Completed
+- Implemented a formatted grocery shopping list.
+- Used a for loop to iterate through grocery items.
+- Accessed grocery information using dictionary keys.
+- Used enumerate() to number grocery items.
+- Used len() to count grocery entries.
+- Added a message for an empty shopping list.
+- Formatted grocery prices to two decimal places.
+
+### Stage 4 - Completed
+- Implemented individual grocery cost calculations.
+- Used arithmetic operations to calculate spending.
+- Used a for loop to accumulate grocery costs.
+- Calculated the remaining grocery budget.
+- Implemented a formatted budget summary.
+- Added conditional statements for under-budget exact-budget, and over-budget situations.
+- Used round() and abs() for numerical calculations.
+
+### Stage 5 - Completed
+- Implemented grocery item removal.
+- Added validation for budgets, prices, quantities, and removal selections.
+- Simplified input validation.
+
 ## How to Run
 1. Install Python 3.
 2. Open the project folder in VS Code.
-3. Run `python grocery_tracker.py` in the terminal.
+3. Run Python file
 
-## Video Presentation
+### Project Limitations
+- Grocery information is stored temporarily and is not retained after the program closes.
+- Grocery expenses do not include sales tax, discounts, or coupons.
+- Monetary calculations use floating-point numbers.
+- The program operates through a text-based interface.
+
+### Author
+- Claude-henri Gilbert

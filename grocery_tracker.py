@@ -2,6 +2,7 @@
 Program: Grocery Shopping List and Budget Tracker
 Author: Claude-henri
 Purpose: Help users manage their grocery shopping list and budget effectively.
+Resources: Python 3.11, Visual Studio Code, Python Crash Course
 Date: November 22, 2026
 """
 
