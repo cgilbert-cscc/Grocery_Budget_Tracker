@@ -15,8 +15,14 @@ def get_budget():
     while True:
         budget_input = input("\nEnter your grocery budget: $").strip()
 
-        if budget_input.replace(".", "", 1).isdecimal():
+        try:
             budget = float(budget_input)
+
+        except ValueError:
+            print("Invalid input. Please enter a non-negative number.")
+            continue
+
+        if 0 <= budget < float("inf"):
             return budget
 
         else:
@@ -43,24 +49,28 @@ def add_item(shopping_list):
 
     price_input = input("Enter item price: $").strip()
 
-    if price_input.replace(".", "", 1).isdecimal():
+    try:
         price = float(price_input)
 
-    else:
+    except ValueError:
+        print("Invalid price. Please enter a non-negative number.")
+        return
+
+    if not 0 <= price < float("inf"):
         print("Invalid price. Please enter a non-negative number.")
         return
 
     quantity_input = input("Enter quantity: ").strip()
 
-    if quantity_input.isdecimal():
+    try:
         quantity = int(quantity_input)
 
-        if quantity <= 0:
-            print("Quantity must be greater than zero.")
-            return
-
-    else:
+    except ValueError:
         print("Invalid quantity. Please enter a whole number.")
+        return
+
+    if quantity <= 0:
+        print("Quantity must be greater than zero.")
         return
 
     item = GroceryItem(name, price, quantity)
@@ -110,30 +120,31 @@ def remove_item(shopping_list):
     """Remove a grocery item using its displayed number."""
     if not shopping_list.items:
         print("\nYour shopping list is empty.")
+        return
+
+    print("\n========== REMOVE ITEM ==========")
+
+    for number, item in enumerate(shopping_list.items, start=1):
+        print(f"{number}. {item.name}")
+
+    remove_input = input("\nEnter the item number to remove: ").strip()
+
+    try:
+        remove_number = int(remove_input)
+
+    except ValueError:
+        print("\nInvalid input. Please enter a whole number.")
+        return
+
+    if 1 <= remove_number <= len(shopping_list.items):
+
+        # Convert the displayed number to a list index.
+        removed_item = shopping_list.remove_item(remove_number - 1)
+
+        print(f"\n{removed_item.name} has been removed successfully!")
 
     else:
-        print("\n========== REMOVE ITEM ==========")
-
-        for number, item in enumerate(shopping_list.items, start=1):
-            print(f"{number}. {item.name}")
-
-        remove_input = input("\nEnter the item number to remove: ").strip()
-
-        if remove_input.isdecimal():
-            remove_number = int(remove_input)
-
-            if 1 <= remove_number <= len(shopping_list.items):
-
-                # Convert the displayed number to a list index.
-                removed_item = shopping_list.remove_item(remove_number - 1)
-
-                print(f"\n{removed_item.name} has been removed successfully!")
-
-            else:
-                print("\nInvalid item number.")
-
-        else:
-            print("\nInvalid input. Please enter a whole number.")
+        print("\nInvalid item number.")
 
 
 def main():
