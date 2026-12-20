@@ -6,49 +6,8 @@ Resources: Python 3.11, Visual Studio Code, Python Crash Course
 Date: November 22, 2026
 """
 
-
-class GroceryItem:
-    """Represent an individual grocery item."""
-
-    def __init__(self, name, price, quantity):
-        """Initialize the grocery item's attributes."""
-        self.name = name
-        self.price = price
-        self.quantity = quantity
-
-    def calculate_cost(self):
-        """Calculate and return the grocery item's total cost."""
-        return self.price * self.quantity
-
-
-class ShoppingList:
-    """Manage grocery items and budget calculations."""
-
-    def __init__(self, budget):
-        """Initialize the budget and an empty grocery list."""
-        self.budget = budget
-        self.items = []
-
-    def add_item(self, item):
-        """Add a grocery item to the shopping list."""
-        self.items.append(item)
-
-    def remove_item(self, index):
-        """Remove and return a grocery item."""
-        return self.items.pop(index)
-
-    def calculate_total(self):
-        """Calculate and return the total grocery cost."""
-        total = 0.0
-
-        for item in self.items:
-            total += item.calculate_cost()
-
-        return round(total, 2)
-
-    def calculate_remaining(self):
-        """Calculate and return the remaining budget."""
-        return round(self.budget - self.calculate_total(), 2)
+from grocery_item import GroceryItem
+from shopping_list import ShoppingList
 
 
 def get_budget():
